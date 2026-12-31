@@ -1,0 +1,277 @@
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.selection,
+.fields {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.selection {
+  background: #f4f4f5;
+  animation: arrive 0.72s var(--ease);
+  border-radius: var(--r);
+  padding: clamp(18px, 2vw, 28px);
+}
+.fields {
+  animation: arrive 0.72s 0.1s var(--ease) backwards;
+  padding-block: clamp(18px, 2vw, 28px);
+}
+.planner h2 {
+  font-size: clamp(23px, 2vw, 29px);
+  margin-bottom: 6px;
+}
+.planner label,
+.planner legend {
+  font-weight: 550;
+  font-size: 16px;
+  display: block;
+  min-width: 0;
+}
+.planner fieldset {
+  min-width: 0;
+}
+.planner input:not([type='radio'], [type='checkbox']),
+.planner textarea,
+.planner select,
+.segmented label {
+  appearance: auto;
+  border: 1px solid #939397;
+  transition:
+    box-shadow 0.35s,
+    border-color 0.35s,
+    background-color 0.3s,
+    color 0.3s;
+  border-radius: 12px;
+  padding: 10px 13px;
+  background: white;
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 16px;
+  min-height: 46px;
+  font-weight: 400;
+  letter-spacing: -0.016em;
+  color: var(--ink);
+}
+.planner :is(select, input:not([type='radio'], [type='checkbox']), textarea):focus {
+  border-color: var(--ink);
+  outline: none;
+  box-shadow: 0 0 0 3px #15151518;
+}
+.planner textarea::placeholder {
+  color: #666;
+}
+.segmented,
+.pair {
+  display: flex;
+  gap: 8px;
+}
+.pair {
+  gap: 14px;
+}
+.pair label {
+  flex: 1;
+}
+.segmented {
+  background: #eaeaec;
+  border-radius: 30px;
+  padding: 4px;
+  gap: 2px;
+  margin-top: 8px;
+}
+.segmented label {
+  background: none;
+  border: none;
+  border-radius: 30px;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -0.018em;
+  padding: 11px 6px;
+  min-height: 46px;
+}
+.segmented label:hover {
+  background-color: #dfdfe3;
+}
+.planner .fields .segmented label {
+  font-size: 1rem;
+}
+@media (max-width: 360px) {
+  .planner .fields .segmented label {
+    font-size: 0.9375rem;
+  }
+}
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.segmented label:has(input:checked) {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.segmented label:has(input:focus-visible) {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+.amount {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+.amount strong {
+  display: inline-block;
+  animation: arrive 0.38s var(--ease);
+  font-family: var(--display);
+  font-size: clamp(30px, 2.7vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+.selection li {
+  display: flex;
+  gap: 9px;
+  font-size: 15px;
+  margin-bottom: 9px;
+}
+.selection svg {
+  margin-top: 3px;
+}
+.selection .custom {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  min-height: 44px;
+}
+.custom input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--red);
+}
+.planner .trap {
+  position: absolute;
+  left: -10000px;
+  visibility: hidden;
+}
+.planner .note,
+.planner [role='alert'],
+.selection p {
+  font-size: 14px;
+}
+.planner a {
+  text-decoration: underline;
+}
+.planner [role='alert'] {
+  color: var(--red);
+}
+.fields .button {
+  justify-self: start;
+  min-height: 52px;
+  justify-content: space-between;
+  min-width: 200px;
+}
+.fields button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+@media (max-width: 850px) {
+  .planner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .fields .button {
+    width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .pair {
+    display: grid;
+    gap: 18px;
+  }
+  .segmented label {
+    font-size: clamp(0.875rem, 3.95vw, 1rem);
+  }
+  .segmented {
+    gap: 0;
+  }
+}
+
+/* Preserve native keyboard and touch behavior on every engine. */
+.planner select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 40px;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23212121' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    right 15px center no-repeat;
+}
+.planner select:hover {
+  border-color: var(--ink);
+}
+@supports (appearance: base-select) {
+  .planner select,
+  .planner select::picker(select) {
+    appearance: base-select;
+  }
+  .planner select {
+    display: flex;
+    align-items: center;
+    padding-right: 14px;
+    background: white;
+  }
+  .planner select::picker-icon {
+    color: var(--ink);
+    transition: rotate 0.18s;
+  }
+  .planner select:open::picker-icon {
+    rotate: 180deg;
+  }
+  .planner select::picker(select) {
+    margin-block: 6px;
+    padding: 5px;
+    border: 1px solid #dedee1;
+    border-radius: 15px;
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 12px 35px #19192220;
+    max-height: min(320px, 45svh);
+    overflow: auto;
+  }
+  .planner option {
+    padding: 10px 12px;
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .planner option:checked {
+    background: #fff1f3;
+    color: #a0041a;
+    font-weight: 550;
+  }
+  .planner option:focus-visible,
+  .planner option:hover {
+    background: #ededf0;
+    outline-offset: -2px;
+  }
+}
+@media (forced-colors: active) {
+  .planner select {
+    appearance: auto;
+    background-image: none;
+  }
+}
